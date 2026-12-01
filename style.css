@@ -748,11 +748,12 @@ html {
 }
 .lp-logo-star {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 2.3rem;
+  font-size: 2.6rem;
   font-weight: 400;
   color: #000;
   letter-spacing: 0.05em;
-  line-height: 1;
+  line-height: 1.2;
+  -webkit-text-stroke: 1.2px #000;
 }
 .lp-nav-links {
   display: flex;
@@ -1187,6 +1188,384 @@ html {
 @media (min-width: 1040px) {
   .lp-benefits {
     grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ============================================================
+   LANDING – STOJALO (prikaz izdelka, cena, FAQ, naročilo)
+   ============================================================ */
+
+/* navigacija na telefonu: gumb naj ostane v eni vrstici */
+.lp-btn {
+  white-space: nowrap;
+}
+@media (max-width: 620px) {
+  .lp-cta-word {
+    display: none;
+  }
+  .lp-logo img {
+    height: 26px;
+  }
+  .lp-logo-star {
+    font-size: 2rem;
+  }
+  .lp-stars {
+    width: 230px;
+  }
+  .lp-hero {
+    padding-top: 46px;
+  }
+}
+
+/* oznaka za manjkajoce podatke */
+.lp-todo {
+  display: inline-block;
+  background: #fdf0db;
+  color: #a4660c;
+  border: 1px solid #f3d9a8;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  vertical-align: 1px;
+  margin-right: 4px;
+}
+
+/* prikaz izdelka v heroju */
+.lp-visual {
+  margin: 30px 0 0;
+  width: 100%;
+  max-width: 520px;
+}
+.lp-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  border: 1px solid var(--lp-border);
+  box-shadow: 0 14px 40px rgba(40, 50, 90, 0.12);
+  background: var(--lp-soft);
+}
+.lp-visual-note {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--lp-muted);
+  text-align: center;
+}
+
+/* cena v heroju */
+.lp-hero-price {
+  margin: 26px 0 22px;
+  font-size: 1.12rem;
+  color: var(--lp-text);
+}
+.lp-hero-price strong {
+  font-weight: 800;
+}
+.lp-hero-price-sep {
+  color: var(--lp-muted);
+  margin: 0 2px;
+}
+
+/* cenik */
+.lp-price-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.lp-price-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--lp-border);
+  border-radius: 18px;
+  padding: 28px 26px;
+  box-shadow: 0 6px 20px rgba(40, 50, 90, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+.lp-price-card-hl {
+  border-color: #c3ccfb;
+  box-shadow: 0 12px 32px rgba(91, 110, 245, 0.16);
+}
+.lp-price-badge {
+  position: absolute;
+  top: -11px;
+  left: 26px;
+  background: var(--lp-indigo);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+.lp-price-name {
+  font-size: 1.1rem;
+  margin: 0 0 10px;
+  color: var(--lp-muted);
+  font-weight: 700;
+}
+.lp-price-amount {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+  line-height: 1.05;
+}
+.lp-price-amount span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--lp-muted);
+  letter-spacing: 0;
+}
+.lp-price-total {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: var(--lp-muted);
+}
+.lp-price-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.lp-price-list li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--lp-muted);
+  line-height: 1.5;
+}
+.lp-price-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--lp-green);
+  font-weight: 800;
+}
+.lp-price-btn {
+  text-align: center;
+  align-self: stretch;
+}
+.lp-price-foot {
+  text-align: center;
+  margin: 24px 0 0;
+  font-size: 0.9rem;
+  color: var(--lp-muted);
+}
+
+/* oznake brez nastavljanja / aplikacije / narocnine */
+.lp-pills {
+  list-style: none;
+  padding: 0;
+  margin: 32px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.lp-pills li {
+  background: #fff;
+  border: 1px solid var(--lp-border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--lp-text);
+}
+
+/* poudarjeno pojasnilo (enaka pot za vse stranke) */
+.lp-note-card {
+  max-width: 720px;
+  margin: 40px auto 0;
+  background: #fff;
+  border: 1px solid var(--lp-border);
+  border-left: 4px solid var(--lp-green);
+  border-radius: 16px;
+  padding: 26px 24px;
+  box-shadow: 0 6px 20px rgba(40, 50, 90, 0.05);
+}
+.lp-note-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.14rem;
+}
+.lp-note-card p {
+  margin: 0 0 12px;
+  color: var(--lp-muted);
+  line-height: 1.6;
+}
+.lp-note-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* FAQ */
+.lp-faq {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lp-faq details {
+  background: #fff;
+  border: 1px solid var(--lp-border);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(40, 50, 90, 0.04);
+}
+.lp-faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 18px 48px 18px 20px;
+  font-weight: 700;
+  font-size: 1.02rem;
+  position: relative;
+}
+.lp-faq summary::-webkit-details-marker {
+  display: none;
+}
+.lp-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--lp-indigo);
+  line-height: 1;
+}
+.lp-faq details[open] summary::after {
+  content: "–";
+}
+.lp-faq summary:focus-visible {
+  outline: 2px solid var(--lp-indigo);
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+.lp-faq details p {
+  margin: 0;
+  padding: 0 20px 20px;
+  color: var(--lp-muted);
+  line-height: 1.6;
+}
+.lp-faq details p a {
+  color: var(--lp-indigo);
+  font-weight: 600;
+}
+
+/* obrazec za narocilo */
+.lp-order-facts {
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--lp-muted);
+}
+.lp-order-facts strong {
+  color: var(--lp-text);
+  font-weight: 800;
+}
+.lp-field-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+.lp-field select {
+  background: var(--lp-soft);
+  border: 1px solid var(--lp-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--lp-text);
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235b6577' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+}
+.lp-field select:focus {
+  outline: none;
+  border-color: var(--lp-indigo);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(91, 110, 245, 0.15);
+}
+.lp-field .lp-textarea-sm {
+  min-height: 72px;
+}
+.lp-hint {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--lp-muted);
+}
+.lp-optional {
+  font-weight: 500;
+  color: var(--lp-muted);
+}
+.lp-form-legal {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--lp-muted);
+  text-align: center;
+}
+
+/* sekcija za vec lokacij / druge platforme */
+.lp-b2b {
+  border-top: 1px solid var(--lp-border);
+}
+.lp-b2b .lp-platforms-logos {
+  margin-bottom: 36px;
+}
+.lp-b2b-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 24px;
+}
+.lp-b2b-link {
+  color: var(--lp-muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-bottom: 1px solid var(--lp-border);
+  padding-bottom: 2px;
+}
+.lp-b2b-link:hover {
+  color: var(--lp-text);
+}
+
+@media (min-width: 560px) {
+  .lp-field-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 820px) {
+  .lp-visual {
+    margin-top: 36px;
+  }
+  .lp-price-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .lp-hero-price {
+    font-size: 1.2rem;
   }
 }
 
